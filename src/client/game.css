@@ -1,0 +1,40 @@
+body {
+  margin: 0;
+  padding: 0;
+  color: rgba(255, 255, 255, 0.87);
+  background-color: #120c18;
+  overscroll-behavior: none;
+  touch-action: none;
+}
+
+#app {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
+}
+
+/* The 3D marble-run diorama sits underneath; the transparent Phaser canvas on top
+   owns all input and draws the HUD (palette, GO, results). */
+#three-container,
+#game-container {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+#three-container canvas,
+#game-container canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+#three-container {
+  z-index: 0;
+}
+
+#game-container {
+  z-index: 1;
+}
